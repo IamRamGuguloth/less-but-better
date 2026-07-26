@@ -31,13 +31,9 @@ html, body {
 
 /* ── HEADER ── */
 .hdr {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
   border-top: 2.5px solid var(--ink);
   padding-top: 14px;
   margin-bottom: 10px;
-  gap: 16px;
 }
 .main-title {
   font-size: clamp(26px, 4vw, 54px);
@@ -46,15 +42,6 @@ html, body {
   line-height: .9;
 }
 .main-title span { color: var(--red); font-weight: 300; }
-.hdr-meta {
-  text-align: right;
-  font-size: 8px;
-  letter-spacing: .22em;
-  text-transform: uppercase;
-  color: var(--gray);
-  line-height: 2;
-  flex-shrink: 0;
-}
 
 /* ── INDICATOR BAR ── */
 .indbar {
@@ -63,7 +50,7 @@ html, body {
   gap: 10px;
   margin-bottom: 24px;
 }
-.redbar { width: 34px; height: 3px; background: var(--red); flex-shrink: 0; }
+.redbar  { width: 34px; height: 3px; background: var(--red); flex-shrink: 0; }
 .tagline { font-size: 8px; letter-spacing: .22em; text-transform: uppercase; color: var(--gray); }
 
 /* ── GRID ── */
@@ -83,6 +70,9 @@ html, body {
   position: relative;
   background: var(--paper);
   overflow: hidden;
+  /* Skip painting off-screen cells — big perf win for heavy SVGs */
+  content-visibility: auto;
+  contain-intrinsic-size: 0 320px;
 }
 .cell::before {
   content: '';
@@ -118,7 +108,8 @@ html, body {
   overflow: hidden;
   flex-shrink: 0;
 }
-.img-wrap img {
+.img-wrap img,
+.img-wrap svg {
   width: 82%;
   height: 82%;
   object-fit: contain;
@@ -156,8 +147,8 @@ html, body {
   justify-content: flex-end;
   align-items: center;
 }
-.fr { display: flex; align-items: center; gap: 7px; }
-.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
+.fr    { display: flex; align-items: center; gap: 7px; }
+.dot   { width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
 .fr-label { font-size: 7px; letter-spacing: .15em; text-transform: uppercase; color: var(--gray); }
 
 
@@ -169,23 +160,19 @@ html, body {
 @media (max-width: 1100px) {
   .page { padding: 32px 28px; }
   .grid { grid-template-columns: repeat(3, 1fr); }
-  /* Cell 10 alone on last row — center it */
   .cell:nth-child(10) { grid-column: 2; }
   .img-wrap { aspect-ratio: 1 / 1; }
 }
 
-/* ── PHONE (≤680px) → 2 columns, all cells uniform ── */
+/* ── PHONE (≤680px) → 2 columns, uniform ── */
 @media (max-width: 680px) {
-  .page { padding: 20px 16px 80px; } /* bottom padding = space for panel bar */
-  .hdr-meta { display: none; }
+  .page { padding: 20px 16px 80px; }
   .grid { grid-template-columns: repeat(2, 1fr); }
-  /* Reset: cell 10 is a normal 2-col card */
   .cell:nth-child(10) { grid-column: auto; flex-direction: column; }
   .img-wrap { aspect-ratio: 4 / 3; }
   .main-title { font-size: clamp(20px, 6vw, 28px); }
   .indbar { margin-bottom: 14px; }
-  .pname { font-size: 11px; }
-  .pline { font-size: 8.5px; }
+  .pline  { font-size: 8.5px; }
 }
 
 /* ── SMALL PHONE (≤400px) → 1 column, horizontal cards ── */
@@ -196,9 +183,9 @@ html, body {
   .cell:nth-child(10) { flex-direction: row; }
   .num { position: absolute; top: 8px; left: 8px; padding: 0; z-index: 1; }
   .img-wrap { width: 104px; height: 104px; flex-shrink: 0; aspect-ratio: 1 / 1; }
-  .content { padding: 10px 10px 10px 12px; }
-  .pline { -webkit-line-clamp: 3; -webkit-box-orient: vertical; display: -webkit-box; overflow: hidden; }
-  .pref  { display: none; }
+  .content  { padding: 10px 10px 10px 12px; }
+  .pline    { -webkit-line-clamp: 3; -webkit-box-orient: vertical; display: -webkit-box; overflow: hidden; }
+  .pref     { display: none; }
 }
 
 
@@ -209,8 +196,7 @@ html, body {
 /* Desktop: vertical stack, bottom-right */
 #panel {
   position: fixed;
-  bottom: 24px;
-  right: 24px;
+  bottom: 24px; right: 24px;
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -241,10 +227,10 @@ html, body {
   white-space: nowrap;
 }
 .ebtn:hover { background: var(--red); }
-.ebtn svg { width: 10px; height: 10px; flex-shrink: 0; }
+.ebtn svg   { width: 10px; height: 10px; flex-shrink: 0; }
 .hint { font-size: 6.5px; opacity: .38; margin-left: auto; padding-left: 10px; }
 
-/* Mobile: full-width horizontal scrolling bar at bottom */
+/* Mobile: full-width horizontal bar pinned to bottom */
 @media (max-width: 680px) {
   #panel {
     bottom: 0; right: 0; left: 0;
@@ -254,18 +240,17 @@ html, body {
     padding: 10px 14px;
     gap: 8px;
     background: var(--ink);
-    border-top: 1px solid #333;
+    border-top: 1px solid #2A2A2A;
   }
   #panel-label { display: none; }
-  .ebtn { padding: 8px 11px; font-size: 7.5px; background: #1A1A1A; flex-shrink: 0; }
-  .hint { display: none; }
+  .ebtn  { padding: 8px 11px; font-size: 7.5px; background: #1C1C1C; flex-shrink: 0; }
+  .hint  { display: none; }
 }
 
-/* ── LOADING OVERLAY ── */
+/* Loading overlay */
 #ov {
   display: none;
-  position: fixed;
-  inset: 0;
+  position: fixed; inset: 0;
   background: rgba(0,0,0,.52);
   z-index: 9999;
   align-items: center;
@@ -291,7 +276,7 @@ html, body {
 
 
 /* ════════════════════════════════════════════════════
-   CAPTURE MODE — forces 5-col desktop layout for export
+   CAPTURE MODE — forces 5-col 1400px layout for export
    ════════════════════════════════════════════════════ */
 .capture-mode {
   max-width: none !important;
@@ -302,19 +287,21 @@ html, body {
   grid-template-columns: repeat(5, 1fr) !important;
 }
 .capture-mode .cell {
+  content-visibility: visible !important;
   flex-direction: column !important;
 }
-.capture-mode .cell:nth-child(10) {
-  grid-column: auto !important;
-}
+.capture-mode .cell:nth-child(10) { grid-column: auto !important; }
 .capture-mode .img-wrap {
   width: 100% !important;
   height: auto !important;
   aspect-ratio: 4 / 3 !important;
 }
-.capture-mode .num {
-  position: static !important;
+.capture-mode .img-wrap img,
+.capture-mode .img-wrap svg {
+  width: 82% !important;
+  height: 82% !important;
 }
+.capture-mode .num  { position: static !important; }
 .capture-mode .pline,
 .capture-mode .pref { display: block !important; }
 .capture-mode .main-title { font-size: 52px !important; }
@@ -325,13 +312,7 @@ html, body {
 <div class="page">
 
   <header class="hdr">
-    <div>
-      <h1 class="main-title">Dieter Rams<br><span>10 Principles</span></h1>
-    </div>
-    <div class="hdr-meta">
-      <span>Good Design</span><br>
-      <span>Braun · Vitsœ · 1956 – 1995</span>
-    </div>
+    <h1 class="main-title">Dieter Rams<br><span>10 Principles</span></h1>
   </header>
 
   <div class="indbar">
@@ -345,7 +326,7 @@ html, body {
     <div class="cell">
       <div class="num">01</div>
       <div class="img-wrap">
-        <img src="images/Braun SK 1.svg" alt="Braun SK 1 Phonosuper">
+        <img src="images/Braun SK 1.svg" alt="Braun SK 1 Phonosuper" decoding="async">
       </div>
       <div class="content">
         <div class="pname">Innovative</div>
@@ -359,7 +340,7 @@ html, body {
     <div class="cell">
       <div class="num">02</div>
       <div class="img-wrap">
-        <img src="images/Braun TP 1.svg" alt="Braun TP 1 Portable">
+        <img src="images/Braun TP 1.svg" alt="Braun TP 1 Portable" decoding="async">
       </div>
       <div class="content">
         <div class="pname">Useful</div>
@@ -373,7 +354,7 @@ html, body {
     <div class="cell">
       <div class="num">03</div>
       <div class="img-wrap">
-        <img src="images/Braun RT 20.svg" alt="Braun RT 20 Table Radio">
+        <img src="images/Braun RT 20.svg" alt="Braun RT 20 Table Radio" decoding="async">
       </div>
       <div class="content">
         <div class="pname">Aesthetic</div>
@@ -387,7 +368,7 @@ html, body {
     <div class="cell">
       <div class="num">04</div>
       <div class="img-wrap">
-        <img src="images/Braun T4.svg" alt="Braun T4 Pocket Radio">
+        <img src="images/Braun T4.svg" alt="Braun T4 Pocket Radio" decoding="async">
       </div>
       <div class="content">
         <div class="pname">Understandable</div>
@@ -401,7 +382,7 @@ html, body {
     <div class="cell">
       <div class="num">05</div>
       <div class="img-wrap">
-        <img src="images/Braun T52 Radio.svg" alt="Braun T52 Radio">
+        <img src="images/Braun T52 Radio.svg" alt="Braun T52 Radio" decoding="async">
       </div>
       <div class="content">
         <div class="pname">Unobtrusive</div>
@@ -415,7 +396,7 @@ html, body {
     <div class="cell">
       <div class="num">06</div>
       <div class="img-wrap">
-        <img src="images/Braun_Lighter.svg" alt="Braun T2 Cylindric Lighter">
+        <img src="images/Braun_Lighter.svg" alt="Braun T2 Cylindric Lighter" decoding="async" loading="lazy">
       </div>
       <div class="content">
         <div class="pname">Honest</div>
@@ -429,7 +410,7 @@ html, body {
     <div class="cell">
       <div class="num">07</div>
       <div class="img-wrap">
-        <img src="images/Braun HF 1.svg" alt="Braun HF 1 Television">
+        <img src="images/Braun HF 1.svg" alt="Braun HF 1 Television" decoding="async" loading="lazy">
       </div>
       <div class="content">
         <div class="pname">Long-lasting</div>
@@ -443,7 +424,7 @@ html, body {
     <div class="cell">
       <div class="num">08</div>
       <div class="img-wrap">
-        <img src="images/Braun ET 66.svg" alt="Braun ET 66 Calculator">
+        <img src="images/Braun ET 66.svg" alt="Braun ET 66 Calculator" decoding="async" loading="lazy">
       </div>
       <div class="content">
         <div class="pname">Thorough</div>
@@ -457,7 +438,7 @@ html, body {
     <div class="cell">
       <div class="num">09</div>
       <div class="img-wrap">
-        <img src="images/Braun Exporter 2.svg" alt="Braun Exporter 2">
+        <img src="images/Braun Exporter 2.svg" alt="Braun Exporter 2" decoding="async" loading="lazy">
       </div>
       <div class="content">
         <div class="pname">Eco-friendly</div>
@@ -471,7 +452,7 @@ html, body {
     <div class="cell">
       <div class="num">10</div>
       <div class="img-wrap">
-        <img src="images/Braun AB 1.svg" alt="Braun AB 1 Alarm Clock">
+        <img src="images/Braun AB 1.svg" alt="Braun AB 1 Alarm Clock" decoding="async" loading="lazy">
       </div>
       <div class="content">
         <div class="pname">As Little as Possible</div>
@@ -542,6 +523,58 @@ html, body {
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
+/* ─── Inline SVGs before capture so html2canvas never sees <img> src URLs ───
+   Tainted-canvas errors happen because drawImage() with an external SVG src
+   (even same-origin) taints the canvas when the SVG contains filters.
+   Fix: fetch each SVG as text, prefix its IDs to avoid cross-SVG conflicts,
+   insert it as a real DOM <svg> element, then restore after capture.         */
+
+function prefixSvgIds(text, prefix) {
+  return text
+    .replace(/\bid="([^"]+)"/g,           (_, id) => `id="${prefix}-${id}"`)
+    .replace(/url\(#([^)]+)\)/g,          (_, id) => `url(#${prefix}-${id})`)
+    .replace(/href="#([^"]+)"/g,          (_, id) => `href="#${prefix}-${id}"`)
+    .replace(/xlink:href="#([^"]+)"/g,    (_, id) => `xlink:href="#${prefix}-${id}"`);
+}
+
+async function inlineSVGs(container) {
+  const imgs = [...container.querySelectorAll('.img-wrap img')];
+  const store = [];
+  for (let i = 0; i < imgs.length; i++) {
+    const img  = imgs[i];
+    const wrap = img.parentNode;
+    try {
+      const resp = await fetch(img.src);
+      const raw  = await resp.text();
+      const text = prefixSvgIds(raw, 'ex' + i);
+
+      const parser = new DOMParser();
+      const doc    = parser.parseFromString(text, 'image/svg+xml');
+      const svg    = doc.documentElement;
+
+      /* Normalise so the SVG fills the flex container via CSS */
+      svg.removeAttribute('width');
+      svg.removeAttribute('height');
+      svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+      svg.style.cssText = 'display:block;width:82%;height:82%;flex-shrink:0;';
+
+      wrap.replaceChild(svg, img);
+      store.push({ wrap, svg, img });
+    } catch (e) {
+      console.warn('inline svg failed', img.src, e);
+      store.push(null);
+    }
+  }
+  return store;
+}
+
+function restoreSVGs(store) {
+  for (const entry of store) {
+    if (entry) entry.wrap.replaceChild(entry.img, entry.svg);
+  }
+}
+
+/* ─── Export ─────────────────────────────────────────────────────────────── */
 async function go(tw, th, name) {
   const ov    = document.getElementById('ov');
   const msg   = document.getElementById('omsg');
@@ -550,59 +583,59 @@ async function go(tw, th, name) {
 
   panel.style.display = 'none';
   ov.classList.add('show');
-  msg.textContent = 'Preparing layout…';
+  msg.textContent = 'Loading images…';
 
-  /* Force fixed desktop layout for capture */
+  /* 1. Inline all SVGs */
+  const store = await inlineSVGs(page);
+
+  /* 2. Force desktop layout */
   page.classList.add('capture-mode');
-
-  /* Allow a frame for layout to reflow */
+  msg.textContent = 'Preparing layout…';
   await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
 
   const sw = page.scrollWidth;
   const sh = page.scrollHeight;
 
-  /* Add generous whitespace: pad content to 92% of shorter dimension */
-  const padFactor = 0.92;
-  const scale = Math.min((tw * padFactor) / sw, (th * padFactor) / sh);
-
+  /* 3. Scale-to-fit with 8% whitespace padding on all sides */
+  const scale = Math.min((tw * 0.92) / sw, (th * 0.92) / sh);
   msg.textContent = 'Rasterising at ' + (Math.round(scale * 10) / 10) + '×…';
 
   try {
     const hc = await html2canvas(page, {
-      scale:        scale,
-      useCORS:      true,
-      allowTaint:   false,
+      scale,
+      useCORS:         true,
+      allowTaint:      false,
       backgroundColor: '#F3F2EE',
-      logging:      false,
-      imageTimeout: 30000,
-      width:        sw,
-      height:       sh
+      logging:         false,
+      imageTimeout:    0,
+      width:           sw,
+      height:          sh,
     });
 
     msg.textContent = 'Compositing…';
 
-    /* Composite centred on target canvas — white background fills the rest */
+    /* 4. Composite centred on target — paper colour fills the margins */
     const out = document.createElement('canvas');
     out.width  = tw;
     out.height = th;
     const ctx  = out.getContext('2d');
     ctx.fillStyle = '#F3F2EE';
     ctx.fillRect(0, 0, tw, th);
-    ctx.drawImage(
-      hc,
+    ctx.drawImage(hc,
       Math.round((tw - hc.width)  / 2),
       Math.round((th - hc.height) / 2)
     );
 
     msg.textContent = 'Saving…';
     const a = document.createElement('a');
-    a.download = 'dieter-rams-10-principles-' + name + '.png';
+    a.download = 'dieter-rams-' + name + '.png';
     a.href = out.toDataURL('image/png');
     a.click();
   } catch (e) {
     alert('Export failed: ' + e.message);
   } finally {
     page.classList.remove('capture-mode');
+    restoreSVGs(store);
     panel.style.display = '';
     ov.classList.remove('show');
   }
