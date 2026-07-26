@@ -4,537 +4,541 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dieter Rams — 10 Principles of Good Design</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <style>
 :root {
-  --paper:#F3F2EE; --ink:#0C0C0C; --gray:#7A7A7A;
-  --rule:#CECCBF;  --red:#BF3509;  --bg2:#E8E5DC;
+  --paper: #F3F2EE;
+  --ink:   #0C0C0C;
+  --gray:  #7A7A7A;
+  --rule:  #CECCBF;
+  --red:   #BF3509;
+  --bg2:   #E8E5DC;
+  --bg3:   #EDEDEA;
 }
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html,body{background:var(--paper);color:var(--ink);
-  font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
-  -webkit-print-color-adjust:exact;print-color-adjust:exact;
-  overflow-x:hidden}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
 
-/* Outer wrapper shrinks to viewport; canvas stays at 1400px and scales down */
-#canvas-outer{width:100%;overflow:hidden}
-#canvas{width:1400px;padding:52px 52px 44px;background:var(--paper);
-  position:relative;transform-origin:top left}
+/* ── PAGE ── */
+.page {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 44px 44px 36px;
+}
 
 /* ── HEADER ── */
-.hdr{display:flex;justify-content:space-between;align-items:flex-end;
-  border-top:2.5px solid var(--ink);padding-top:13px;margin-bottom:8px}
-.eyebrow{font-size:8.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--gray);font-weight:400}
-.main-title{font-size:52px;font-weight:200;letter-spacing:-.03em;line-height:.92;color:var(--ink);margin-top:5px}
-.main-title span{color:var(--red);font-weight:300}
-.hdr-right{text-align:right}
-.brand{font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;display:block;margin-bottom:4px}
-.sub{font-size:7.5px;color:var(--gray);letter-spacing:.12em;text-transform:uppercase;line-height:1.8}
+.hdr {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-top: 2.5px solid var(--ink);
+  padding-top: 14px;
+  margin-bottom: 10px;
+  gap: 16px;
+}
+.main-title {
+  font-size: clamp(26px, 4vw, 54px);
+  font-weight: 200;
+  letter-spacing: -.03em;
+  line-height: .9;
+  color: var(--ink);
+}
+.main-title span { color: var(--red); font-weight: 300; }
+.hdr-meta {
+  text-align: right;
+  font-size: 8px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--gray);
+  line-height: 2;
+  flex-shrink: 0;
+}
 
-/* Braun indicator bar */
-.indbar{display:flex;align-items:center;gap:10px;margin-bottom:20px}
-.redbar{width:34px;height:3px;background:var(--red)}
-.tagline{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--gray)}
+/* ── INDICATOR BAR ── */
+.indbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.redbar { width: 34px; height: 3px; background: var(--red); flex-shrink: 0; }
+.tagline { font-size: 8px; letter-spacing: .22em; text-transform: uppercase; color: var(--gray); }
 
-/* ── GRID ── */
-.grid{display:grid;grid-template-columns:repeat(5,1fr);
-  border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
-.cell{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);
-  display:flex;flex-direction:column;position:relative;overflow:hidden;background:var(--paper)}
-.cell::before{content:'';position:absolute;left:0;top:0;bottom:0;
-  width:2.5px;background:var(--red);opacity:0;transition:opacity .15s;z-index:2}
-.cell:hover::before{opacity:1}
+/* ── GRID (default: 5-col desktop) ── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border-top: 1px solid var(--rule);
+  border-left: 1px solid var(--rule);
+}
 
-/* number */
-.num{font-size:8px;letter-spacing:.2em;color:var(--red);font-weight:600;
-  padding:10px 10px 0 10px;line-height:1}
+/* ── CELL ── */
+.cell {
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background: var(--paper);
+  overflow: hidden;
+}
+.cell::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 2.5px;
+  background: var(--red);
+  opacity: 0;
+  transition: opacity .15s;
+  z-index: 2;
+}
+.cell:hover::before { opacity: 1; }
 
-/* image slot */
-.img-wrap{width:100%;aspect-ratio:4/3;background:var(--bg2);overflow:hidden;
-  flex-shrink:0;display:flex;align-items:center;justify-content:center}
-.img-wrap svg{width:100%;height:100%;display:block}
+/* number chip */
+.num {
+  font-size: 8px;
+  letter-spacing: .2em;
+  color: var(--red);
+  font-weight: 600;
+  padding: 10px 10px 0;
+  line-height: 1;
+  flex-shrink: 0;
+}
 
-/* text */
-.content{padding:10px 10px 12px;display:flex;flex-direction:column;gap:5px;flex:1}
-.pname{font-size:11.5px;font-weight:500;letter-spacing:.01em;line-height:1.15;color:var(--ink)}
-.pline{font-size:9.5px;color:var(--gray);line-height:1.55;font-weight:300;flex:1}
-.pref{font-size:7.5px;color:#AAAAAA;letter-spacing:.1em;text-transform:uppercase;line-height:1.4}
-.tag{display:inline-block;font-size:7px;letter-spacing:.18em;text-transform:uppercase;
-  color:var(--ink);border:.8px solid var(--rule);padding:2px 5px;align-self:flex-start;margin-top:auto}
+/* image area */
+.img-wrap {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: var(--bg2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.img-wrap img {
+  width: 86%;
+  height: 86%;
+  object-fit: contain;
+  display: block;
+}
+
+/* text content */
+.content {
+  padding: 10px 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+}
+.pname {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .01em;
+  line-height: 1.15;
+}
+.pline {
+  font-size: 9px;
+  color: var(--gray);
+  line-height: 1.6;
+  font-weight: 300;
+  flex: 1;
+}
+.pref {
+  font-size: 7px;
+  color: #AAAAAA;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  line-height: 1.5;
+}
+.tag {
+  display: inline-block;
+  font-size: 6.5px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  border: .8px solid var(--rule);
+  padding: 2px 5px;
+  align-self: flex-start;
+  margin-top: auto;
+  color: var(--ink);
+}
 
 /* ── FOOTER ── */
-.footer{border-top:1px solid var(--rule);margin-top:18px;padding-top:10px;
-  display:flex;justify-content:flex-end;align-items:flex-end}
-.fl{font-size:7px;color:var(--gray);letter-spacing:.1em;text-transform:uppercase;line-height:1.8}
-.fr{display:flex;align-items:center;gap:7px}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--red)}
-.fr-label{font-size:7px;letter-spacing:.15em;text-transform:uppercase}
+.footer {
+  border-top: 1px solid var(--rule);
+  margin-top: 20px;
+  padding-top: 10px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+.fr { display: flex; align-items: center; gap: 7px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
+.fr-label { font-size: 7px; letter-spacing: .15em; text-transform: uppercase; color: var(--gray); }
 
 /* ── EXPORT PANEL ── */
-#panel{position:fixed;bottom:20px;right:20px;display:flex;flex-direction:column;gap:5px;z-index:999}
-#panel h4{font-size:7.5px;letter-spacing:.18em;text-transform:uppercase;
-  color:#888;text-align:right;font-weight:400;margin-bottom:2px}
-.ebtn{background:#0C0C0C;color:#F3F2EE;border:none;padding:8px 13px;
-  font-family:inherit;font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;
-  cursor:pointer;display:flex;align-items:center;gap:7px;transition:background .12s;white-space:nowrap}
-.ebtn:hover{background:var(--red)}
-.ebtn svg{width:10px;height:10px;flex-shrink:0}
-.hint{font-size:7px;opacity:.45;margin-left:auto;padding-left:8px}
-
-#ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;
-  align-items:center;justify-content:center;flex-direction:column;gap:14px}
-#ov.show{display:flex}
-#ov p{color:#F3F2EE;font-size:11px;letter-spacing:.2em;text-transform:uppercase;
-  font-family:"Helvetica Neue",sans-serif}
-.spin{width:26px;height:26px;border:2px solid rgba(255,255,255,.2);
-  border-top-color:#BF3509;border-radius:50%;animation:sp .8s linear infinite}
-@keyframes sp{to{transform:rotate(360deg)}}
-
-@media print{
-  #panel,#ov{display:none!important}
-  html,body{background:white}
-  #canvas{width:100%!important;padding:10mm 12mm!important;transform:none!important}
-  #canvas-outer{height:auto!important}
-  .main-title{font-size:26pt!important}
+#panel {
+  position: fixed;
+  bottom: 20px; right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 999;
 }
-@page{size:A4 landscape;margin:0}
+#panel h4 {
+  font-size: 7px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: #888;
+  text-align: right;
+  font-weight: 400;
+  margin-bottom: 2px;
+}
+.ebtn {
+  background: var(--ink);
+  color: var(--paper);
+  border: none;
+  padding: 8px 12px;
+  font-family: inherit;
+  font-size: 8px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  transition: background .12s;
+  white-space: nowrap;
+}
+.ebtn:hover { background: var(--red); }
+.ebtn svg { width: 10px; height: 10px; flex-shrink: 0; }
+.hint { font-size: 6.5px; opacity: .4; margin-left: auto; padding-left: 8px; }
+
+/* loading overlay */
+#ov {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.5);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 14px;
+}
+#ov.show { display: flex; }
+#ov p {
+  color: #F3F2EE;
+  font-size: 10px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+.spin {
+  width: 24px; height: 24px;
+  border: 2px solid rgba(255,255,255,.2);
+  border-top-color: var(--red);
+  border-radius: 50%;
+  animation: sp .8s linear infinite;
+}
+@keyframes sp { to { transform: rotate(360deg); } }
+
+
+/* ════════════════════════════════════════════════════
+   RESPONSIVE BREAKPOINTS
+   ════════════════════════════════════════════════════ */
+
+/* ── WIDE TABLET (≤1100px) → 3 columns ── */
+@media (max-width: 1100px) {
+  .page { padding: 32px 28px; }
+
+  .grid { grid-template-columns: repeat(3, 1fr); }
+
+  /* Center the lone 10th cell on the last row */
+  .cell:nth-child(10) { grid-column: 2; }
+
+  .img-wrap { aspect-ratio: 1 / 1; }
+
+  .pname { font-size: 12px; }
+  .pline { font-size: 9.5px; }
+}
+
+/* ── NARROW TABLET / LARGE PHONE (≤680px) → 2 columns ── */
+@media (max-width: 680px) {
+  .page { padding: 22px 16px; }
+  .hdr-meta { display: none; }
+
+  .grid { grid-template-columns: repeat(2, 1fr); }
+
+  /* reset 3-col centering */
+  .cell:nth-child(10) { grid-column: auto; }
+
+  /* last cell spans both columns — full-width featured item */
+  .cell:nth-child(10) { grid-column: 1 / -1; flex-direction: row; }
+  .cell:nth-child(10) .img-wrap {
+    width: 200px;
+    height: 200px;
+    aspect-ratio: 1 / 1;
+    flex-shrink: 0;
+  }
+  .cell:nth-child(10) .content { justify-content: center; }
+
+  .img-wrap { aspect-ratio: 4 / 3; }
+
+  .main-title { font-size: clamp(22px, 6vw, 30px); }
+  .pname { font-size: 11px; }
+  .pline { font-size: 9px; }
+  .indbar { margin-bottom: 16px; }
+}
+
+/* ── MOBILE (≤420px) → 1 column, horizontal cards ── */
+@media (max-width: 420px) {
+  .page { padding: 16px 12px; }
+
+  .grid { grid-template-columns: 1fr; }
+
+  .cell {
+    flex-direction: row;
+    align-items: stretch;
+    min-height: 100px;
+  }
+  /* reset the special 10th cell rule above */
+  .cell:nth-child(10) { flex-direction: row; }
+  .cell:nth-child(10) .img-wrap { width: 110px; height: 110px; }
+
+  .num {
+    position: absolute;
+    top: 8px; left: 8px;
+    padding: 0;
+    z-index: 1;
+  }
+
+  .img-wrap {
+    width: 110px;
+    height: 110px;
+    flex-shrink: 0;
+    aspect-ratio: 1 / 1;
+  }
+
+  .content { padding: 10px 10px 10px 12px; }
+  .pname { font-size: 12px; }
+  .pline { font-size: 8.5px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .pref { display: none; }
+
+  #panel { bottom: 12px; right: 12px; }
+  .ebtn { padding: 7px 10px; font-size: 7.5px; }
+}
+
+
+/* ── PRINT ── */
+@media print {
+  #panel, #ov { display: none !important; }
+  html, body { background: white; }
+  .page { max-width: 100%; padding: 8mm 10mm; }
+  .main-title { font-size: 22pt !important; }
+  .grid { grid-template-columns: repeat(5, 1fr) !important; }
+  .cell { flex-direction: column !important; }
+  .cell:nth-child(10) { grid-column: auto !important; }
+  .cell:nth-child(10) .img-wrap { width: 100% !important; height: auto !important; }
+  .img-wrap { aspect-ratio: 4/3 !important; }
+  .pline, .pref { display: block !important; }
+  .num { position: static !important; }
+}
+@page { size: A4 landscape; margin: 0; }
 </style>
 </head>
 <body>
-<div id="canvas-outer">
-<div id="canvas">
 
-<header class="hdr">
-  <div>
-    <h1 class="main-title">Dieter Rams<br><span>10 Principles</span></h1>
-  </div>
-</header>
+<div class="page">
 
-<div class="indbar">
-  <div class="redbar"></div>
-  <span class="tagline">Weniger, aber besser</span>
-</div>
+  <!-- ── HEADER ── -->
+  <header class="hdr">
+    <div>
+      <h1 class="main-title">Dieter Rams<br><span>10 Principles</span></h1>
+    </div>
+    <div class="hdr-meta">
+      <span>Good Design</span><br>
+      <span>Braun · Vitsœ · 1956 – 1995</span>
+    </div>
+  </header>
 
-<div class="grid">
+  <div class="indbar">
+    <div class="redbar"></div>
+    <span class="tagline">Weniger, aber besser</span>
+  </div>
 
-<!-- ─────────────────────────────────────────────────────────
-     01  INNOVATIVE — Braun SK 4 Phonosuper, 1956
-     ───────────────────────────────────────────────────────── -->
-<div class="cell">
-  <div class="num">01</div>
-  <div class="img-wrap">
-    <svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg">
-      <rect width="240" height="180" fill="#E8E5DC"/>
-      <!-- Wood side panels -->
-      <rect x="24" y="46" width="14" height="88" fill="#B88848"/>
-      <rect x="202" y="46" width="14" height="88" fill="#B88848"/>
-      <!-- Body -->
-      <rect x="36" y="46" width="168" height="88" fill="#F0EFEB"/>
-      <!-- Vinyl record (the SK4's icon) -->
-      <circle cx="86" cy="90" r="36" fill="#1C1C1C"/>
-      <circle cx="86" cy="90" r="10" fill="#BF3509"/>
-      <circle cx="86" cy="90" r="3"  fill="#1C1C1C"/>
-      <!-- Tonearm -->
-      <line x1="128" y1="56" x2="97" y2="82" stroke="#C8C6C0" stroke-width="2" stroke-linecap="round"/>
-      <!-- 4 knobs (right control column) -->
-      <circle cx="164" cy="68"  r="7" fill="#C8C6C0"/>
-      <circle cx="164" cy="84"  r="7" fill="#C8C6C0"/>
-      <circle cx="164" cy="100" r="7" fill="#C8C6C0"/>
-      <circle cx="164" cy="116" r="7" fill="#C8C6C0"/>
-      <text x="120" y="153" font-family="Helvetica Neue,Helvetica,Arial,sans-serif"
-            font-size="7" fill="#8A8880" letter-spacing="2" text-anchor="middle">BRAUN SK 4 · 1956</text>
-    </svg>
-  </div>
-  <div class="content">
-    <div class="pname">Innovative</div>
-    <p class="pline">Good design evolves with technology — imagination and progress are inseparable partners.</p>
-    <p class="pref">Braun SK 4 Phonosuper · Hans Gugelot &amp; Dieter Rams</p>
-    <span class="tag">Originality</span>
-  </div>
-</div>
+  <!-- ── GRID ── -->
+  <div class="grid">
 
-<!-- ─────────────────────────────────────────────────────────
-     02  USEFUL — Braun MPZ 21 Citrus Juicer, 1972
-     ───────────────────────────────────────────────────────── -->
-<div class="cell">
-  <div class="num">02</div>
-  <div class="img-wrap">
-    <svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg">
-      <rect width="240" height="180" fill="#E8E5DC"/>
-      <!-- Motor base -->
-      <rect x="96" y="100" width="48" height="56" rx="4" fill="#F0EFEB"/>
-      <!-- Dome arc (the juicer's defining silhouette) -->
-      <path d="M84,100 Q84,46 120,42 Q156,46 156,100" fill="#D8ECF0" stroke="#A8C4C8" stroke-width="1.5"/>
-      <!-- Reamer cone (visible through dome) -->
-      <polygon points="120,52 102,94 138,94" fill="#E8E6E0"/>
-      <!-- Juice spout -->
-      <rect x="144" y="118" width="18" height="7" rx="3" fill="#C8C6C0"/>
-      <!-- ON button (red circle — the only colour accent) -->
-      <circle cx="120" cy="128" r="8" fill="#BF3509"/>
-      <text x="120" y="171" font-family="Helvetica Neue,Helvetica,Arial,sans-serif"
-            font-size="7" fill="#8A8880" letter-spacing="2" text-anchor="middle">BRAUN MPZ 21 · 1972</text>
-    </svg>
-  </div>
-  <div class="content">
-    <div class="pname">Useful</div>
-    <p class="pline">A product is bought to be used. Design amplifies usefulness and discards everything else.</p>
-    <p class="pref">Braun MPZ 21 Citrus Juicer · Rams &amp; Greubel</p>
-    <span class="tag">Function</span>
-  </div>
-</div>
+    <!-- 01 Innovative -->
+    <div class="cell">
+      <div class="num">01</div>
+      <div class="img-wrap">
+        <img src="images/Braun SK 1.svg" alt="Braun SK 1 Phonosuper">
+      </div>
+      <div class="content">
+        <div class="pname">Innovative</div>
+        <p class="pline">Good design evolves with technology. Imagination and progress are inseparable partners.</p>
+        <p class="pref">Braun SK 1 Phonosuper · Rams &amp; Gugelot</p>
+        <span class="tag">Originality</span>
+      </div>
+    </div>
 
-<!-- ─────────────────────────────────────────────────────────
-     03  AESTHETIC — Braun RT 20 Table Radio, 1961
-     ───────────────────────────────────────────────────────── -->
-<div class="cell">
-  <div class="num">03</div>
-  <div class="img-wrap">
-    <svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <clipPath id="rt03spk"><circle cx="78" cy="88" r="38"/></clipPath>
-      </defs>
-      <rect width="240" height="180" fill="#E8E5DC"/>
-      <!-- Wood side panels -->
-      <rect x="22" y="44" width="14" height="88" fill="#B88848"/>
-      <rect x="204" y="44" width="14" height="88" fill="#B88848"/>
-      <!-- Body -->
-      <rect x="34" y="44" width="172" height="88" fill="#F0EFEB"/>
-      <!-- Speaker circle (the RT20's face — circular grille) -->
-      <circle cx="78" cy="88" r="38" fill="#E4E2DA"/>
-      <g clip-path="url(#rt03spk)" stroke="#C0BEBA" stroke-width="5">
-        <line x1="38" y1="56" x2="118" y2="56"/>
-        <line x1="38" y1="68" x2="118" y2="68"/>
-        <line x1="38" y1="80" x2="118" y2="80"/>
-        <line x1="38" y1="92" x2="118" y2="92"/>
-        <line x1="38" y1="104" x2="118" y2="104"/>
-        <line x1="38" y1="116" x2="118" y2="116"/>
-      </g>
-      <!-- Tuner strip -->
-      <rect x="134" y="50" width="10" height="72" fill="#D8D4BE"/>
-      <!-- Red tuner needle -->
-      <rect x="130" y="80" width="18" height="3" rx="1" fill="#BF3509"/>
-      <!-- 3 knobs -->
-      <circle cx="168" cy="62"  r="9" fill="#C8C6C0"/>
-      <circle cx="168" cy="88"  r="9" fill="#C8C6C0"/>
-      <circle cx="168" cy="114" r="9" fill="#C8C6C0"/>
-      <text x="120" y="150" font-family="Helvetica Neue,Helvetica,Arial,sans-serif"
-            font-size="7" fill="#8A8880" letter-spacing="2" text-anchor="middle">BRAUN RT 20 · 1961</text>
-    </svg>
-  </div>
-  <div class="content">
-    <div class="pname">Aesthetic</div>
-    <p class="pline">Beauty in everyday objects nourishes wellbeing. Aesthetic quality is integral to usefulness.</p>
-    <p class="pref">Braun RT 20 Table Radio · Dieter Rams</p>
-    <span class="tag">Beauty</span>
-  </div>
-</div>
+    <!-- 02 Useful -->
+    <div class="cell">
+      <div class="num">02</div>
+      <div class="img-wrap">
+        <img src="images/Braun TP 1.svg" alt="Braun TP 1 Portable">
+      </div>
+      <div class="content">
+        <div class="pname">Useful</div>
+        <p class="pline">A product is bought to be used. Design amplifies usefulness and discards everything else.</p>
+        <p class="pref">Braun TP 1 Portable · Dieter Rams · 1959</p>
+        <span class="tag">Function</span>
+      </div>
+    </div>
 
-<!-- ─────────────────────────────────────────────────────────
-     04  UNDERSTANDABLE — Braun T3 Pocket Radio, 1958
-     ───────────────────────────────────────────────────────── -->
-<div class="cell">
-  <div class="num">04</div>
-  <div class="img-wrap">
-    <svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <pattern id="p04dot" x="0" y="0" width="6" height="6" patternUnits="userSpaceOnUse">
-          <circle cx="3" cy="3" r="1.2" fill="#A8A69E"/>
-        </pattern>
-        <clipPath id="c04gr"><rect x="24" y="52" width="114" height="76"/></clipPath>
-      </defs>
-      <rect width="240" height="180" fill="#E8E5DC"/>
-      <!-- Landscape body -->
-      <rect x="18" y="52" width="204" height="76" rx="6" fill="#F0EFEB"/>
-      <!-- Dot grille — left portion (the T3's signature texture) -->
-      <rect x="24" y="52" width="114" height="76" fill="#D8D6CC"/>
-      <rect x="24" y="52" width="114" height="76" fill="url(#p04dot)" clip-path="url(#c04gr)"/>
-      <!-- Circle dial — right portion -->
-      <circle cx="176" cy="90" r="34" fill="#E0DEDC"/>
-      <circle cx="176" cy="90" r="7"  fill="#C8C6C0"/>
-      <!-- Red indicator triangle at top of dial -->
-      <polygon points="176,58 171,67 181,67" fill="#BF3509"/>
-      <text x="120" y="148" font-family="Helvetica Neue,Helvetica,Arial,sans-serif"
-            font-size="7" fill="#8A8880" letter-spacing="2" text-anchor="middle">BRAUN T3 · 1958</text>
-    </svg>
-  </div>
-  <div class="content">
-    <div class="pname">Understandable</div>
-    <p class="pline">Design communicates its own logic. Structure and form replace the need for instruction manuals.</p>
-    <p class="pref">Braun T3 Pocket Radio · Dieter Rams</p>
-    <span class="tag">Clarity</span>
-  </div>
-</div>
+    <!-- 03 Aesthetic -->
+    <div class="cell">
+      <div class="num">03</div>
+      <div class="img-wrap">
+        <img src="images/Braun RT 20.svg" alt="Braun RT 20 Table Radio">
+      </div>
+      <div class="content">
+        <div class="pname">Aesthetic</div>
+        <p class="pline">Beauty in everyday objects nourishes wellbeing. Aesthetic quality is integral to usefulness.</p>
+        <p class="pref">Braun RT 20 Table Radio · Dieter Rams · 1961</p>
+        <span class="tag">Beauty</span>
+      </div>
+    </div>
 
-<!-- ─────────────────────────────────────────────────────────
-     05  UNOBTRUSIVE — Braun L 450 Loudspeaker, 1962
-     ───────────────────────────────────────────────────────── -->
-<div class="cell">
-  <div class="num">05</div>
-  <div class="img-wrap">
-    <svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <pattern id="p05mesh" x="0" y="0" width="6" height="6" patternUnits="userSpaceOnUse">
-          <circle cx="3" cy="3" r="1.1" fill="#A8A6A0"/>
-        </pattern>
-        <clipPath id="c05mesh"><rect x="54" y="32" width="132" height="112"/></clipPath>
-      </defs>
-      <rect width="240" height="180" fill="#E8E5DC"/>
-      <!-- Wooden frame (the L450's defining proportion) -->
-      <rect x="22" y="18" width="196" height="148" fill="#B88848"/>
-      <!-- Inner mesh grille -->
-      <rect x="54" y="32" width="132" height="112" fill="#C4C2BA"/>
-      <rect x="54" y="32" width="132" height="112" fill="url(#p05mesh)" clip-path="url(#c05mesh)"/>
-      <text x="120" y="174" font-family="Helvetica Neue,Helvetica,Arial,sans-serif"
-            font-size="7" fill="#8A8880" letter-spacing="2" text-anchor="middle">BRAUN L 450 · 1962</text>
-    </svg>
-  </div>
-  <div class="content">
-    <div class="pname">Unobtrusive</div>
-    <p class="pline">Products are tools, not art objects. Neutral and restrained, they leave room for the user to live.</p>
-    <p class="pref">Braun L 450 Slim Speaker · Dieter Rams</p>
-    <span class="tag">Neutrality</span>
-  </div>
-</div>
+    <!-- 04 Understandable -->
+    <div class="cell">
+      <div class="num">04</div>
+      <div class="img-wrap">
+        <img src="images/Braun T4.svg" alt="Braun T4 Pocket Radio">
+      </div>
+      <div class="content">
+        <div class="pname">Understandable</div>
+        <p class="pline">Design communicates its own logic. Structure and form replace the need for instruction.</p>
+        <p class="pref">Braun T 4 Pocket Radio · Dieter Rams · 1959</p>
+        <span class="tag">Clarity</span>
+      </div>
+    </div>
 
-<!-- ─────────────────────────────────────────────────────────
-     06  HONEST — Braun T2 Cylindric Lighter, 1968
-     ───────────────────────────────────────────────────────── -->
-<div class="cell">
-  <div class="num">06</div>
-  <div class="img-wrap">
-    <svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg">
-      <rect width="240" height="180" fill="#E8E5DC"/>
-      <!-- Chrome cylinder — the T2's pure form -->
-      <rect x="96" y="36" width="48" height="128" rx="24" fill="#D8D6D2"/>
-      <!-- Oval cutout — the signature viewing window (the ONE unique feature) -->
-      <ellipse cx="120" cy="104" rx="13" ry="42" fill="#2A2826"/>
-      <!-- Flame -->
-      <path d="M115,32 Q112,18 120,6 Q128,18 125,32 Z" fill="#F0960E"/>
-      <path d="M117,30 Q115,18 120,8 Q125,18 123,30 Z" fill="#FCD060"/>
-      <text x="120" y="174" font-family="Helvetica Neue,Helvetica,Arial,sans-serif"
-            font-size="7" fill="#8A8880" letter-spacing="2" text-anchor="middle">BRAUN T2 · 1968</text>
-    </svg>
-  </div>
-  <div class="content">
-    <div class="pname">Honest</div>
-    <p class="pline">It never pretends to be more than it is. No manipulation, no exaggeration, no false promises.</p>
-    <p class="pref">Braun T2 Cylindric Lighter · Dieter Rams</p>
-    <span class="tag">Integrity</span>
-  </div>
-</div>
+    <!-- 05 Unobtrusive -->
+    <div class="cell">
+      <div class="num">05</div>
+      <div class="img-wrap">
+        <img src="images/Braun T52 Radio.svg" alt="Braun T52 Radio">
+      </div>
+      <div class="content">
+        <div class="pname">Unobtrusive</div>
+        <p class="pline">Products are tools, not art objects. Neutral and restrained, they leave room for the user.</p>
+        <p class="pref">Braun T 52 Radio · Dieter Rams · 1961</p>
+        <span class="tag">Neutrality</span>
+      </div>
+    </div>
 
-<!-- ─────────────────────────────────────────────────────────
-     07  LONG-LASTING — Vitsœ 606 Shelving System, 1960
-     ───────────────────────────────────────────────────────── -->
-<div class="cell">
-  <div class="num">07</div>
-  <div class="img-wrap">
-    <svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg">
-      <rect width="240" height="180" fill="#E8E5DC"/>
+    <!-- 06 Honest -->
+    <div class="cell">
+      <div class="num">06</div>
+      <div class="img-wrap">
+        <img src="images/Braun_Lighter.svg" alt="Braun T2 Cylindric Lighter">
+      </div>
+      <div class="content">
+        <div class="pname">Honest</div>
+        <p class="pline">It never pretends to be more than it is. No manipulation, no exaggeration, no false promises.</p>
+        <p class="pref">Braun T 2 Cylindric Lighter · Dieter Rams · 1968</p>
+        <span class="tag">Integrity</span>
+      </div>
+    </div>
 
-      <!-- 3 vertical rails — the 606's entire grammar -->
-      <rect x="40"  y="14" width="6" height="152" fill="#C8C6C0"/>
-      <rect x="117" y="14" width="6" height="152" fill="#C8C6C0"/>
-      <rect x="194" y="14" width="6" height="152" fill="#C8C6C0"/>
-      <!-- 3 shelves spanning the rails -->
-      <rect x="40" y="50"  width="160" height="5" fill="#DEDAD2"/>
-      <rect x="40" y="96"  width="160" height="5" fill="#DEDAD2"/>
-      <rect x="40" y="142" width="160" height="5" fill="#DEDAD2"/>
-      <text x="120" y="173" font-family="Helvetica Neue,Helvetica,Arial,sans-serif"
-            font-size="7" fill="#8A8880" letter-spacing="2" text-anchor="middle">VITSŒ 606 · 1960</text>
-    </svg>
-  </div>
-  <div class="content">
-    <div class="pname">Long-lasting</div>
-    <p class="pline">Good design avoids fashion. It is never trendy and therefore never appears antiquated.</p>
-    <p class="pref">Vitsœ 606 Universal Shelving System · Dieter Rams</p>
-    <span class="tag">Durability</span>
-  </div>
-</div>
+    <!-- 07 Long-lasting -->
+    <div class="cell">
+      <div class="num">07</div>
+      <div class="img-wrap">
+        <img src="images/Braun HF 1.svg" alt="Braun HF 1 Television">
+      </div>
+      <div class="content">
+        <div class="pname">Long-lasting</div>
+        <p class="pline">Good design avoids fashion. It is never trendy and therefore never appears antiquated.</p>
+        <p class="pref">Braun HF 1 Television · W. Wagenfeld · 1958</p>
+        <span class="tag">Durability</span>
+      </div>
+    </div>
 
-<!-- ─────────────────────────────────────────────────────────
-     08  THOROUGH — Braun ET 66 Calculator, 1987
-     ───────────────────────────────────────────────────────── -->
-<div class="cell">
-  <div class="num">08</div>
-  <div class="img-wrap">
-    <svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg">
-      <rect width="240" height="180" fill="#E8E5DC"/>
+    <!-- 08 Thorough -->
+    <div class="cell">
+      <div class="num">08</div>
+      <div class="img-wrap">
+        <img src="images/Braun ET 66.svg" alt="Braun ET 66 Calculator">
+      </div>
+      <div class="content">
+        <div class="pname">Thorough</div>
+        <p class="pline">Nothing is arbitrary or left to chance. Care and accuracy in design show respect for the user.</p>
+        <p class="pref">Braun ET 66 Calculator · Rams &amp; Lubs · 1987</p>
+        <span class="tag">Precision</span>
+      </div>
+    </div>
 
-      <!-- Body -->
-      <rect x="52" y="12" width="136" height="154" rx="6" fill="#1C1A18"/>
-      <!-- Green LCD display -->
-      <rect x="62" y="20" width="116" height="30" rx="2" fill="#6A8060"/>
-      <!-- Indicator dots -->
-      <circle cx="67" cy="27" r="3" fill="#2A8030"/>
-      <circle cx="76" cy="27" r="3" fill="#C03020"/>
-      <!-- Button grid: 4 cols × 4 rows of dark squares -->
-      <g fill="#302E2C">
-        <rect x="62" y="66" width="20" height="13" rx="2"/>
-        <rect x="86" y="66" width="20" height="13" rx="2"/>
-        <rect x="110" y="66" width="20" height="13" rx="2"/>
-        <rect x="134" y="66" width="20" height="13" rx="2"/>
-        <rect x="62" y="83" width="20" height="13" rx="2"/>
-        <rect x="86" y="83" width="20" height="13" rx="2"/>
-        <rect x="110" y="83" width="20" height="13" rx="2"/>
-        <rect x="134" y="83" width="20" height="13" rx="2"/>
-        <rect x="62" y="100" width="20" height="13" rx="2"/>
-        <rect x="86" y="100" width="20" height="13" rx="2"/>
-        <rect x="110" y="100" width="20" height="13" rx="2"/>
-        <rect x="134" y="100" width="20" height="13" rx="2"/>
-        <rect x="62" y="117" width="20" height="13" rx="2"/>
-        <rect x="86" y="117" width="20" height="13" rx="2"/>
-        <rect x="110" y="117" width="20" height="13" rx="2"/>
-        <rect x="62" y="134" width="44" height="13" rx="2"/>
-        <rect x="110" y="134" width="20" height="13" rx="2"/>
-      </g>
-      <!-- YELLOW = button — the ET66's signature accent -->
-      <rect x="158" y="117" width="20" height="30" rx="2" fill="#D4A800"/>
-      <text x="120" y="174" font-family="Helvetica Neue,Helvetica,Arial,sans-serif"
-            font-size="7" fill="#8A8880" letter-spacing="2" text-anchor="middle">BRAUN ET 66 · 1987</text>
-    </svg>
-  </div>
-  <div class="content">
-    <div class="pname">Thorough</div>
-    <p class="pline">Nothing is arbitrary or left to chance. Care and accuracy in design show respect for the user.</p>
-    <p class="pref">Braun ET 66 Calculator · Rams &amp; Lubs, 1987</p>
-    <span class="tag">Precision</span>
-  </div>
-</div>
+    <!-- 09 Eco-friendly -->
+    <div class="cell">
+      <div class="num">09</div>
+      <div class="img-wrap">
+        <img src="images/Braun Exporter 2.svg" alt="Braun Exporter 2 Projector">
+      </div>
+      <div class="content">
+        <div class="pname">Eco-friendly</div>
+        <p class="pline">Design must conserve resources and minimise pollution across the full lifecycle of a product.</p>
+        <p class="pref">Braun D 40 Exporter 2 · Dieter Rams · 1962</p>
+        <span class="tag">Sustainability</span>
+      </div>
+    </div>
 
-<!-- ─────────────────────────────────────────────────────────
-     09  ECO-FRIENDLY — Braun HLD 4 Hair Dryer, 1970
-     ───────────────────────────────────────────────────────── -->
-<div class="cell">
-  <div class="num">09</div>
-  <div class="img-wrap">
-    <svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg">
-      <rect width="240" height="180" fill="#E8E5DC"/>
+    <!-- 10 As little as possible -->
+    <div class="cell">
+      <div class="num">10</div>
+      <div class="img-wrap">
+        <img src="images/Braun AB 1.svg" alt="Braun AB 1 Alarm Clock">
+      </div>
+      <div class="content">
+        <div class="pname">As Little as Possible</div>
+        <p class="pline">Less, but better. Pure concentration on the essential liberates products from the non-essential.</p>
+        <p class="pref">Braun AB 1 Alarm Clock · Rams &amp; Lubs · 1987</p>
+        <span class="tag">Reduction</span>
+      </div>
+    </div>
 
-      <!-- Red body — compact landscape box -->
-      <rect x="22" y="52" width="196" height="84" rx="6" fill="#CC1E1E"/>
-      <!-- Power button (left — large, dark circle) -->
-      <circle cx="66" cy="94" r="26" fill="#A81010"/>
-      <!-- Power symbol -->
-      <circle cx="66" cy="94" r="13" fill="none" stroke="#E84040" stroke-width="2.5" stroke-dasharray="50 14"/>
-      <line x1="66" y1="81" x2="66" y2="94" stroke="#E84040" stroke-width="2.5" stroke-linecap="round"/>
-      <!-- Vent slots (right — the air outlet) -->
-      <g fill="#A01010">
-        <rect x="152" y="62" width="56" height="7" rx="1"/>
-        <rect x="152" y="74" width="56" height="7" rx="1"/>
-        <rect x="152" y="86" width="56" height="7" rx="1"/>
-        <rect x="152" y="98" width="56" height="7" rx="1"/>
-        <rect x="152" y="110" width="56" height="7" rx="1"/>
-        <rect x="152" y="122" width="56" height="7" rx="1"/>
-      </g>
-      <text x="120" y="152" font-family="Helvetica Neue,Helvetica,Arial,sans-serif"
-            font-size="7" fill="#8A8880" letter-spacing="2" text-anchor="middle">BRAUN HLD 4 · 1970</text>
-    </svg>
-  </div>
-  <div class="content">
-    <div class="pname">Eco-friendly</div>
-    <p class="pline">Design must conserve resources and minimise pollution across the full lifecycle of a product.</p>
-    <p class="pref">Braun HLD 4 Hair Dryer · Dieter Rams, 1970</p>
-    <span class="tag">Sustainability</span>
-  </div>
-</div>
+  </div><!-- /grid -->
 
-<!-- ─────────────────────────────────────────────────────────
-     10  AS LITTLE AS POSSIBLE — Braun AB 1 Alarm Clock, 1987
-     ───────────────────────────────────────────────────────── -->
-<div class="cell">
-  <div class="num">10</div>
-  <div class="img-wrap">
-    <svg viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg">
-      <rect width="240" height="180" fill="#E8E5DC"/>
+  <footer class="footer">
+    <div class="fr">
+      <div class="dot"></div>
+      <span class="fr-label">Weniger, aber besser</span>
+    </div>
+  </footer>
 
-      <!-- Black disc — the AB1's pure circular form -->
-      <circle cx="120" cy="84" r="72" fill="#1C1A18"/>
-      <!-- Clock face (cream ring visible inside) -->
-      <circle cx="120" cy="84" r="60" fill="#F5F4F0"/>
-      <!-- BRAUN text on face -->
-      <text x="120" y="60" font-family="Helvetica Neue,sans-serif" font-size="9"
-            font-weight="700" fill="#1C1A18" text-anchor="middle" letter-spacing="3">BRAUN</text>
-      <!-- Hour hand -->
-      <rect x="118" y="56" width="4" height="28" rx="2" fill="#1C1A18" transform="rotate(-55,120,84)"/>
-      <!-- Minute hand -->
-      <rect x="119" y="44" width="3" height="40" rx="1.5" fill="#1C1A18" transform="rotate(65,120,84)"/>
-      <!-- Yellow center hub — the AB1's signature -->
-      <circle cx="120" cy="84" r="7" fill="#E8C000"/>
-      <text x="120" y="168" font-family="Helvetica Neue,Helvetica,Arial,sans-serif"
-            font-size="7" fill="#8A8880" letter-spacing="2" text-anchor="middle">BRAUN AB 1 · 1987</text>
-    </svg>
-  </div>
-  <div class="content">
-    <div class="pname">As Little as Possible</div>
-    <p class="pline">Less, but better. Pure concentration on the essential liberates products from the non-essential.</p>
-    <p class="pref">Braun AB 1 Alarm Clock · Rams &amp; Lubs, 1987</p>
-    <span class="tag">Reduction</span>
-  </div>
-</div>
+</div><!-- /page -->
 
-</div><!-- /grid -->
-
-<footer class="footer">
-  <div class="fr">
-    <div class="dot"></div>
-    <span class="fr-label">Weniger, aber besser</span>
-  </div>
-</footer>
-
-</div><!-- /canvas -->
-</div><!-- /canvas-outer -->
 
 <!-- ── EXPORT PANEL ── -->
 <div id="panel">
   <h4>Export as</h4>
-  <button class="ebtn" onclick="go(3840,2160,'wallpaper-4K')">
-    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4">
-      <path d="M8 2v9M5 8l3 3 3-3M2 13h12"/>
-    </svg>
-    4K Wallpaper<span class="hint">3840×2160</span>
-  </button>
-  <button class="ebtn" onclick="go(1920,1080,'wallpaper-1080p')">
-    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4">
-      <path d="M8 2v9M5 8l3 3 3-3M2 13h12"/>
-    </svg>
-    1080p Wallpaper<span class="hint">1920×1080</span>
-  </button>
-  <button class="ebtn" onclick="go(2480,1754,'A4-300dpi')">
-    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4">
-      <path d="M4 6V2h8v4M4 12H2V7h12v5h-2M4 10h8v4H4v-4z"/>
-    </svg>
-    A4 Print PNG<span class="hint">300 dpi</span>
-  </button>
-  <button class="ebtn" onclick="go(3508,2480,'A3-300dpi')">
-    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4">
-      <path d="M4 6V2h8v4M4 12H2V7h12v5h-2M4 10h8v4H4v-4z"/>
-    </svg>
-    A3 Poster PNG<span class="hint">300 dpi</span>
-  </button>
-  <button class="ebtn" onclick="go(2000,2000,'social-square')">
-    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4">
-      <rect x="2" y="2" width="12" height="12"/>
-    </svg>
-    Social Square<span class="hint">2000×2000</span>
-  </button>
-  <button class="ebtn" onclick="go(1080,1920,'mobile-portrait')">
-    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4">
-      <rect x="4" y="1" width="8" height="14" rx="1"/><line x1="8" y1="13" x2="8" y2="13.5" stroke-width="1.8"/>
-    </svg>
-    Mobile Wallpaper<span class="hint">1080×1920</span>
-  </button>
-  <button class="ebtn" onclick="go(1290,2796,'iphone-pro-max')">
-    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4">
-      <rect x="4" y="1" width="8" height="14" rx="1"/><line x1="8" y1="13" x2="8" y2="13.5" stroke-width="1.8"/>
-    </svg>
-    iPhone Pro Max<span class="hint">1290×2796</span>
-  </button>
   <button class="ebtn" onclick="window.print()">
     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4">
       <path d="M4 6V2h8v4M4 12H2V7h12v5h-2M4 10h8v4H4v-4z"/>
     </svg>
     Print / PDF<span class="hint">browser</span>
+  </button>
+  <button class="ebtn" onclick="dlPng()">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4">
+      <path d="M8 2v9M5 8l3 3 3-3M2 13h12"/>
+    </svg>
+    Download PNG<span class="hint">2× full page</span>
   </button>
 </div>
 
@@ -544,77 +548,33 @@ html,body{background:var(--paper);color:var(--ink);
   <p id="omsg">Rendering…</p>
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
-/* ── Responsive scaling ── */
-function fitCanvas() {
-  const outer = document.getElementById('canvas-outer');
-  const c     = document.getElementById('canvas');
-  const scale = Math.min(window.innerWidth / 1400, 1);
-  c.style.transform = 'scale(' + scale + ')';
-  outer.style.height = Math.ceil(c.scrollHeight * scale) + 'px';
-}
-window.addEventListener('resize', fitCanvas);
-document.addEventListener('DOMContentLoaded', fitCanvas);
-fitCanvas();
-
-/* ── Export ── */
-async function go(tw, th, name) {
-  const ov    = document.getElementById('ov');
-  const msg   = document.getElementById('omsg');
+function dlPng() {
+  const ov = document.getElementById('ov');
   const panel = document.getElementById('panel');
-  const el    = document.getElementById('canvas');
-
-  panel.style.display = 'none';
   ov.classList.add('show');
+  panel.style.display = 'none';
 
-  /* Strip the viewport scale so html2canvas sees the native 1400px layout */
-  const savedTransform = el.style.transform;
-  el.style.transform = 'none';
-
-  try {
-    const sw = el.scrollWidth;   /* native 1400 */
-    const sh = el.scrollHeight;  /* native full height */
-
-    /* Scale to FIT (not fill) so nothing is ever cropped */
-    const scale = Math.min(tw / sw, th / sh);
-
-    msg.textContent = 'Rasterising at ' + Math.round(scale * 10) / 10 + '× …';
-    const hc = await html2canvas(el, {
-      scale: scale,
-      useCORS: true,
-      allowTaint: false,
-      backgroundColor: '#F3F2EE',
-      logging: false,
-      imageTimeout: 0,
-      width: sw,
-      height: sh
-    });
-
-    msg.textContent = 'Compositing…';
-    const out = document.createElement('canvas');
-    out.width  = tw;
-    out.height = th;
-    const ctx  = out.getContext('2d');
-    ctx.fillStyle = '#F3F2EE';
-    ctx.fillRect(0, 0, tw, th);
-    /* Centre the content in the target canvas */
-    ctx.drawImage(hc,
-      Math.round((tw - hc.width)  / 2),
-      Math.round((th - hc.height) / 2)
-    );
-
-    msg.textContent = 'Saving…';
+  html2canvas(document.querySelector('.page'), {
+    scale: 2,
+    useCORS: true,
+    allowTaint: true,
+    backgroundColor: '#F3F2EE',
+    logging: false,
+    imageTimeout: 15000
+  }).then(canvas => {
     const a = document.createElement('a');
-    a.download = 'dieter-rams-' + name + '.png';
-    a.href = out.toDataURL('image/png');
+    a.download = 'dieter-rams-10-principles.png';
+    a.href = canvas.toDataURL('image/png');
     a.click();
-  } catch (e) {
-    alert('Export error: ' + e.message);
-  } finally {
-    el.style.transform = savedTransform;
+  }).catch(err => {
+    console.error(err);
+    alert('Export failed — try Print / PDF instead.');
+  }).finally(() => {
+    panel.style.display = '';
     ov.classList.remove('show');
-    panel.style.display = 'flex';
-  }
+  });
 }
 </script>
 </body>
